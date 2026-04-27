@@ -1,0 +1,51 @@
+classDiagram
+
+    class Tienda {
+        inventario : List - Producto
+        ventas: List - Venta
+        clientes: List - Cliente
+        +addNuevoProducto()
+        +addNuevaVenta()
+        +addCliente()
+        +mostrarInventario()
+        +mostrarVentas()
+        +mostrarClientes()
+    }
+
+    class Venta {
+        id : int
+        fechaYHora : date
+        LineasDeVenta: List - LineaDeVenta
+        total: double
+        +agregarLineaDeVenta(Producto producto, int cantidad)
+        +calcularTotal()
+        +MostrarVenta()
+
+    }
+    
+    class LineaDeVenta {
+        producto : Producto
+        cantidad : double
+        +calcularSubtotal()
+    }
+
+    class Producto {
+        id : int
+        nombre : str
+        descripcion : str
+        precio : double
+    }
+
+    class Cliente {
+        id : int 
+        nombre : str
+        dirección : str
+        celular : int
+        e-mail : str
+    }
+
+    Tienda "1" *-- "1..*" Venta
+    Venta "1" *-- "1..*" LineaDeVenta
+    LineaDeVenta "1" o-- "1" Producto 
+
+    Venta "1" o-- "0..1" Cliente
