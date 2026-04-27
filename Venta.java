@@ -7,6 +7,7 @@ import java.util.ArrayList;
 public class Venta {
     private int id;
     private Date fechaYHora;
+    private Cliente cliente;
     private List<LineaDeVenta> lineasDeVenta;
     private double total;
 
@@ -23,6 +24,14 @@ public class Venta {
 
     public Date getFechaYHora() {
         return fechaYHora;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 
     public List<LineaDeVenta> getLineasDeVenta() {

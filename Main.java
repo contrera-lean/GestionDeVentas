@@ -1,5 +1,7 @@
 package GestionDeVentas;
 
+import java.util.Date;
+
 public class Main {
     public static void main(String[] args) {
         // Instanciar la tienda
@@ -17,9 +19,9 @@ public class Main {
         tienda.addCliente(cliente);
 
         // Crear una instancia de fecha/hora usando abstracción (sin importar Date explícitamente aquí)
-        Object fechaHora1 = /* instancia apropiada de fecha/hora */;
-        Object fechaHora2 = /* instancia apropiada de fecha/hora */;
-
+        Date fechaHora1 = new Date(); // Fecha y hora actual
+        Date fechaHora2 = new Date(fechaHora1.getTime() + 60 * 60 * 1000); // 1 hora después
+   
         // Registrar la primera venta con cliente
         Venta venta1 = new Venta(1, fechaHora1);
         venta1.agregarLineaDeVenta(producto1, 2); // 2 camisetas
